@@ -1,0 +1,1 @@
+{"version":3,"file":"seek-origin.d.ts","sourceRoot":"","sources":["../../src/core/seek-origin.ts"],"names":[],"mappings":"AAAA,OAAO,IAAI,MAAM,iBAAiB,CAAC;AACnC;;;GAGG;AACH,MAAM,CAAC,OAAO,OAAO,UAAW,SAAQ,IAAI;;IAaxC;;OAEG;IACH,MAAM,KAAK,KAAK,IAAI,UAAU,CAA8B;IAC5D;;OAEG;IACH,MAAM,KAAK,OAAO,IAAI,UAAU,CAAgC;IAChE;;OAEG;IACH,MAAM,KAAK,GAAG,IAAI,UAAU,CAA4B;CAK3D"}

@@ -1,7 +1,7 @@
 {
   "name": "@jyostudio/io",
-  "version": "0.1.8",
-  "description": "io",
+  "version": "0.2.1",
+  "description": "面向 JavaScript/TypeScript 的 IO 工具库：字节流与内存流、二进制读写、文件与内存映射、压缩归档、密码学以及文本流。",
   "source": "src/index.ts",
   "main": "dist/index.js",
   "unpkg": "dist/index.js",
@@ -10,17 +10,28 @@
   "types": "dist/index.d.ts",
   "typings": "dist/index.d.ts",
   "scripts": {
-    "publish": "npm publish --access public",
-    "build": "webpack && tsc --emitDeclarationOnly",
-    "build:test": "webpack --config webpack.test.config.js",
-    "doc": "typedoc --options typedoc.json"
+    "build": "node build.mjs && tsc --emitDeclarationOnly && node scripts/build-types.mjs",
+    "build:test": "node build.test.mjs",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "test": "npm run typecheck && npm run test:node && npm run build:test",
+    "test:node": "npm run build && node --expose-gc --test test/node.test.mjs test/memory-stress.test.mjs",
+    "test:memory": "npm run build && node --expose-gc --test test/memory-stress.test.mjs",
+    "doc": "typedoc --options typedoc.json",
+    "prepack": "npm run build"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/jyostudio/io.git"
   },
   "keywords": [
-    "io"
+    "io",
+    "stream",
+    "binary",
+    "compression",
+    "zip",
+    "crypto",
+    "filesystem",
+    "typescript"
   ],
   "author": "nivk",
   "license": "MIT",
@@ -29,27 +40,49 @@
   },
   "homepage": "https://github.com/jyostudio/io#readme",
   "engines": {
-    "node": "^23"
+    "node": ">=20.16"
+  },
+  "dependencies": {
+    "@jyostudio/enum": "^0.2.0",
+    "@jyostudio/list": "^0.2.0",
+    "@jyostudio/overload": "^0.2.0",
+    "@jyostudio/text": "^0.2.0"
   },
   "devDependencies": {
-    "@babel/core": "^7.28.5",
-    "@babel/plugin-proposal-decorators": "^7.28.0",
-    "@babel/plugin-transform-runtime": "^7.28.5",
-    "@babel/preset-env": "^7.28.5",
-    "@babel/runtime-corejs3": "^7.28.4",
-    "@types/node": "^25.0.3",
-    "babel-loader": "^10.0.0",
-    "clean-webpack-plugin": "^4.0.0",
-    "core-js": "^3.47.0",
-    "ts-loader": "^9.5.4",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
     "typedoc": "^0.28.15",
     "typedoc-github-theme": "^0.3.1",
-    "typescript": "^5.9.3",
-    "webpack": "^5.104.1",
-    "webpack-cli": "^6.0.1",
-    "@jyostudio/enum": "^0.1.4",
-    "@jyostudio/list": "^0.1.13",
-    "@jyostudio/overload": "^0.1.13",
-    "@jyostudio/text": "^0.1.9"
+    "typescript": "^5.9.3"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./dist/*.js": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js",
+      "default": "./dist/*.js"
+    },
+    "./dist/*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js",
+      "default": "./dist/*.js"
+    },
+    "./dist/chunks/*": null,
+    "./dist/binary/*": null,
+    "./dist/core/*": null,
+    "./dist/compression/*": null,
+    "./dist/crypto/*": null,
+    "./dist/fs/*": null,
+    "./dist/internal/*": null,
+    "./dist/text/*": null
   }
 }

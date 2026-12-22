@@ -13,16 +13,14 @@
         "rootDir": "./src",
         // 用来指定编译后文件所在的目录,编译后的文件放在哪
         "outDir": "./dist",
-        // 模块解析策略，"node"代表使用Node.js的模块解析策略
-        "moduleResolution": "node",
+        // 模块解析策略，"bundler"适配打包器并支持 package.json 的 exports 字段
+        "moduleResolution": "bundler",
         // 生成对应的.d.ts文件
         "declaration": true,
         "declarationDir": "dist",
         "declarationMap": true,
-        // 是否对js文件进行编译，默认是false
-        "allowJs": true,
-        // 检查js代码是否符合逻辑规范，默认是false
-        "checkJs": true,
+        // 显式加载 Node.js 类型（配合 devDependencies 中的 @types/node）
+        "types": ["node"],
         //是否移除注释
         "removeComments": false,
         // 不生成编译后的文件,只是执行过程，只是检查语法

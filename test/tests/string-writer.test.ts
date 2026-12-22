@@ -1,6 +1,6 @@
 import { describe, it, expect } from "../runner";
 import { StringWriter } from "../../src/index";
-import { StringBuilder } from "@jyostudio/text";
+import StringBuilder from "@jyostudio/text/dist/string-builder.js";
 
 describe("StringWriter 类测试", () => {
     it("构造函数应该正确初始化", () => {

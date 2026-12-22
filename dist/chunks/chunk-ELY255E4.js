@@ -1,0 +1,2 @@
+Symbol.dispose || (Symbol.dispose = Symbol("Symbol.dispose")); Symbol.asyncDispose || (Symbol.asyncDispose = Symbol("Symbol.asyncDispose"));
+function n(r){if(!Number.isSafeInteger(r)||r<0)throw new RangeError("\u968F\u673A\u5B57\u8282\u957F\u5EA6\u65E0\u6548\u3002");let o=new Uint8Array(r);if(!r)return o;let t=globalThis.crypto;if(typeof t?.getRandomValues!="function")throw new Error("\u7F3A\u5C11\u5B89\u5168\u968F\u673A\u6E90 crypto.getRandomValues\u3002");for(let e=0;e<r;e+=65536)t.getRandomValues(o.subarray(e,e+65536));return o}export{n as a};

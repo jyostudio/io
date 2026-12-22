@@ -1,0 +1,1 @@
+{"version":3,"file":"file-access.d.ts","sourceRoot":"","sources":["../../src/core/file-access.ts"],"names":[],"mappings":"AAAA,OAAO,IAAI,MAAM,iBAAiB,CAAC;AACnC;;;GAGG;AACH,MAAM,CAAC,OAAO,OAAO,UAAW,SAAQ,IAAI;;IAaxC;;OAEG;IACH,MAAM,KAAK,IAAI,IAAI,UAAU,CAA6B;IAC1D;;OAEG;IACH,MAAM,KAAK,KAAK,IAAI,UAAU,CAA8B;IAC5D;;OAEG;IACH,MAAM,KAAK,SAAS,IAAI,UAAU,CAAkC;CAIvE"}

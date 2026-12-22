@@ -1,0 +1,2 @@
+Symbol.dispose || (Symbol.dispose = Symbol("Symbol.dispose")); Symbol.asyncDispose || (Symbol.asyncDispose = Symbol("Symbol.asyncDispose"));
+function t(a,r){if(!(a instanceof Uint8Array))throw new TypeError(`\u201C${r}\u201D\u5FC5\u987B\u662F Uint8Array\u3002`)}var i=class{update(r){return this.append(r)}computeHash(r){return t(r,"data"),this.reset(),this.append(r),this.digest()}transformBlock(r){return t(r,"input"),this.append(r),r.slice()}transformFinalBlock(r){return t(r,"input"),this.append(r),this.digest()}};export{t as a,i as b};

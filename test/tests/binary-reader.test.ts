@@ -1,6 +1,6 @@
 import { describe, it, expect } from "../runner";
 import { MemoryStream, BinaryReader, BinaryWriter, SeekOrigin } from "../../src/index";
-import { UTF8Encoding } from "@jyostudio/text";
+import UTF8Encoding from "@jyostudio/text/dist/utf8-encoding.js";
 
 describe("BinaryReader 类测试", () => {
     it("构造函数应该正确初始化", () => {

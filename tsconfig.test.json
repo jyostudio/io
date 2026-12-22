@@ -5,10 +5,12 @@
     "./test/**/*"
   ],
   "exclude": [
-    "./test/test.bundle.js"
+    "./test/test.bundle.js",
+    "./test/node.test.mjs",
+    "./test/memory-stress.test.mjs"
   ],
   "compilerOptions": {
     "rootDir": ".",
-    "noEmit": false
+    "noEmit": true
   }
 }

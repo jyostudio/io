@@ -1,6 +1,6 @@
 import { describe, it, expect } from "../runner";
 import { MemoryStream, BinaryWriter, SeekOrigin, BinaryReader } from "../../src/index";
-import { UTF8Encoding } from "@jyostudio/text";
+import UTF8Encoding from "@jyostudio/text/dist/utf8-encoding.js";
 import List from "@jyostudio/list";
 
 describe("BinaryWriter 类测试", () => {

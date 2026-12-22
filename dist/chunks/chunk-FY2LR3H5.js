@@ -1,0 +1,2 @@
+Symbol.dispose || (Symbol.dispose = Symbol("Symbol.dispose")); Symbol.asyncDispose || (Symbol.asyncDispose = Symbol("Symbol.asyncDispose"));
+import{f as e,g as n}from"./chunk-2JRPWEI7.js";import i from"@jyostudio/enum";var r,c,s,t=class t extends i{static get begin(){return e(t,r)}static get current(){return e(t,c)}static get end(){return e(t,s)}};r=new WeakMap,c=new WeakMap,s=new WeakMap,n(t,r,new t(0)),n(t,c,new t(1)),n(t,s,new t(2)),Object.freeze(t);var a=t;export{a};
